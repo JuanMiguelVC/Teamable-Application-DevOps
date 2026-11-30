@@ -1,6 +1,6 @@
-# Teamable-Application-Project
-This is a demo project done in the IT beginners course from Techworld with Nana. <br>
-Link to the course description: https://www.techworld-with-nana.com/it-beginners-course <br>
+# Teamable-Application-DevOps-Project
+This project is an evolution of the one done in the IT beginners course from Techworld with Nana. Incorporating DevOps tools such as Docker, GitHub Actions and GitHub Container Registry (GHCR) <br>
+This project is currently being under development and new features could be added <br>
 To keep the project up-to-date with the latest versions, libraries are updated periodically.
 
 ## ⚙️ Technologies Used
@@ -11,6 +11,8 @@ To keep the project up-to-date with the latest versions, libraries are updated p
 - Node.js
 - MongoDB
 - Git
+- Docker
+- GitHub Container Registry (GHCR)
 
 ## Prerequisites
 
