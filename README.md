@@ -1,107 +1,136 @@
 # Teamable-Application-DevOps-Project
-This project is an evolution of the one done in the IT beginners course from Techworld with Nana. Incorporating DevOps tools such as Docker, GitHub Actions and GitHub Container Registry (GHCR) <br>
-This project is currently being under development and new features could be added <br>
-To keep the project up-to-date with the latest versions, libraries are updated periodically.
 
-## ⚙️ Technologies Used
-- HTML
-- CSS
-- Javascript
+Teamable is a full-stack profile management application built as an evolution of the project from the IT Beginners course by TechWorld with Nana. The project combines a Vue.js interface with a Node.js and MongoDB backend, and demonstrates DevOps practices with Docker and GitHub Actions.
+
+> **Project status:** This project is under development. The current features are usable, but new features, improvements, and integrations will be added over time.
+
+## Project progress
+
+### Completed
+
+- Vue.js interface for viewing and editing a user profile
+- Node.js and Express REST API for profile operations
+- MongoDB persistence for name, email, and interests
+- Email and empty-payload validation
+- Dockerfile for building the application and frontend
+- Docker Compose setup for the application and MongoDB
+- Automated tests with Jest and Supertest
+- GitHub Actions and GitHub Container Registry integration
+
+### Planned
+
+- Add authentication and role-based access
+- Support management of multiple employee profiles
+- Improve the responsive interface and accessibility
+- Add stronger API validation and error handling
+- Expand automated test coverage
+- Improve deployment and environment configuration
+- Add monitoring and logging
+
+The features planned for development may change during the planning process. 
+
+## Technologies
+
+- HTML and CSS
+- JavaScript
 - Vue.js
 - Node.js
+- Express
 - MongoDB
-- Git
-- Docker
+- Docker and Docker Compose
+- Jest and Supertest
+- Git and GitHub Actions
 - GitHub Container Registry (GHCR)
 
 ## Prerequisites
 
-- Have NPM (Node Package Manager) installed on your computer.
-- Have MongoDB Compass installed on your computer.
+- Node.js and npm
+- Docker and Docker Compose, or a local MongoDB instance
 
-## 🧭 Steps to Reproduce to check this project on your computer
+## Run with Docker Compose
 
-### 1. ✅ Clone the Github repository
+The quickest way to run the complete application is Docker Compose:
 
 ```bash
-
-git clone https://github.com/JuanMiguelVC/Teamable-Application-Project.git
-
+docker compose up --build
 ```
 
-Remove the .git folder of the cloned repository to avoid committing to the repository. To check how the application works, removing the .git folder of the cloned repository is useful to avoid pushing code changes to the repository and your clone of the repository is saved on your local computer
-To remove the .git folder, perform the following command
+Open [http://localhost:3000](http://localhost:3000) in your browser. MongoDB will be available on port `27017`.
+
+Stop the containers with:
+
 ```bash
-rm -rf .git
+docker compose down
 ```
-In case that you do have a Windows OS computer, do the following: Go to the folder, click on **view**, it would show all the options, go to the **show** tab, and click the option see hidden elements. Once the .git folder is visible, click on it and use the key combination **shift** plus **delete** to remove the .git folder from the locally cloned repository
 
-### 2. 💻 Create a MongoDB database and collect it.
-On your local MongoDB Compass, create the database **company_db**. On the **company_db** database, create a collection named **employees** to save the data of the application.
+To remove the persisted MongoDB data as well:
 
-### 3. 📚 Install the libraries locally
+```bash
+docker compose down -v
+```
 
-The repository already has the package.json and the package-lock.json files. You can install the libraries on your local machine using the following command:
+## Run locally
+
+1. Create a MongoDB database named `company_db`.
+2. Create an `employees` collection in that database.
+3. Install the dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. 👟 Run the application.
-
-Before running the application, it is necessary to execute the commands indicated below.<br>
-First, the command to execute is to serve the application.
+4. Build the Vue.js frontend:
 
 ```bash
-
-npm run serve
-
-```
-
-After executing the serve command, it is time to build the project.
-
-```bash
-
 npm run build
-
 ```
 
-After building the project, execute the command below.
+5. Start the application in development mode:
 
 ```bash
-
-npm run start
-
+DEV=true npm start
 ```
 
-Or this command
+On Windows PowerShell, set the environment variable before starting the server:
+
+```powershell
+$env:DEV = "true"
+npm start
+```
+
+The application runs on `http://localhost:3000` by default.
+
+To use a local MongoDB address or another port, use:
+
+```powershell
+$env:DEV = "true"
+$env:DB_ADDRESS = "127.0.0.1:27017"
+$env:PORT = "3000"
+npm start
+```
+
+## Development commands
+
+Run the Vue.js development server:
 
 ```bash
-
-node server.js
-
+npm run serve
 ```
 
-The application runs on port 3000.
-
-### 5. 💻 Check the application
-On your web browser, type the following: localhost:3000 to see the application running.<br> Also, you can edit the information by clicking on the Edit Profile button. Once you have finished editing the information or checked the values shown on the browser, click on the Update Profile button to save the changes. The changes will be saved on the MongoDB database be shown on the browser.
-
-## 📌 Other useful NPM (Node Package Manager) commands
-
-### To run the tests, execute the following command:
+Build the production frontend:
 
 ```bash
-npm run test
+npm run build
 ```
 
-### To package the application, execute the following command:
+Run the tests:
 
 ```bash
-npm pack
+npm test
 ```
 
-### To update the application libraries, execute the following command:
+Update dependencies:
+
 ```bash
 npm update
-```  
+```
