@@ -1,7 +1,7 @@
 # ==========================================
 # ETAPA 1: Construcción (Frontend Vue.js + Backend Node.js)
 # ==========================================
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ RUN npm run build
 # ==========================================
 # ETAPA 2: Producción (Entorno ligero para Node.js)
 # ==========================================
-FROM node:20-alpine AS production
+FROM node:24-alpine AS production
 
 WORKDIR /app
 
